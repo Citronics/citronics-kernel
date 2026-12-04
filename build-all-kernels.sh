@@ -12,7 +12,9 @@ CONFIG_LOCALVERSION="-citronics-lime-${PHONE}"
 
 ROOT_DIR=$(pwd)
 
-TAG=$(git describe --tags --exact-match 2>/dev/null) || TAG=""
+# RELEASE_TAG is the tag CI just created: with several tags on one commit,
+# git describe may pick another one and the packages get its version
+TAG=${RELEASE_TAG:-$(git describe --tags --exact-match 2>/dev/null)} || TAG=""
 if [ -n "$TAG" ]; then
   PKG_VERSION=${TAG#v}
   # Release candidates: v3.2-rc1 -> 3.2~rc1 so dpkg sorts the RC before the final 3.2
@@ -21,7 +23,7 @@ else
   PKG_VERSION=$(git describe --tags --always 2>/dev/null || echo "0.0")
   PKG_VERSION=${PKG_VERSION#v}
   echo "WARNING: No exact git tag on current commit. Using version: $PKG_VERSION" >&2
-  echo "         For releases, tag first: git tag v2.0" >&2
+  echo "         For releases, tag first, above the latest tag (git describe --tags --abbrev=0)" >&2
 fi
 
 CONFIGS_DIR="$ROOT_DIR/configs"
