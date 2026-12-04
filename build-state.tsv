@@ -1,5 +1,5 @@
 # kernel-name	source-sha	config-hash - written by release.sh, consumed by changed-kernels.sh
 msm8x74-6.18-rc	647c828bf4bcf30a6ee8d6ddceaedf6483b0ebb1	9641837017dc5621
 msm8953-6.18	db158afa902e3e4e0d7667414ccf75f93a342f3d	d90c5201add361bf
-msm8x74-6.12	d48f60222582b96d729897d185ce13d2546843ec	36a442ba2587aadd
-msm8x74-6.12-rc	0a1d0e9e7c8046a8274c519db1e3df3db9720fd2	36a442ba2587aadd
+msm8x74-6.12	d48f60222582b96d729897d185ce13d2546843ec	bec3e1c705cf60f0
+msm8x74-6.12-rc	0a1d0e9e7c8046a8274c519db1e3df3db9720fd2	bec3e1c705cf60f0
