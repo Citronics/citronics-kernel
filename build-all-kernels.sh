@@ -117,12 +117,17 @@ while IFS= read -r line; do
     continue
   fi
 
-  # An rc kernel gets its own kernel release string, so its packages never
-  # share a name with the release kernel of the same version.
+  # The kernel release string ends with the package version, so each build
+  # has its own package name, /lib/modules directory and /usr/lib DTBs: a
+  # device that falls back to its previous boot set boots that kernel with
+  # its own modules. An rc kernel also carries -rc, so its packages never
+  # share a name with the release kernel of the same version. Package names
+  # allow no "~" (3.2~rc3.19).
   LOCALVERSION_SUFFIX="$CONFIG_LOCALVERSION"
   if [ "$COMPONENT" = "rc" ]; then
     LOCALVERSION_SUFFIX="${CONFIG_LOCALVERSION}-rc"
   fi
+  LOCALVERSION_SUFFIX="${LOCALVERSION_SUFFIX}-$(printf '%s' "$PKG_VERSION" | tr '~' '-')"
   if [ "$FLAGS" = "meta" ] && [ "$COMPONENT" != "main" ]; then
     echo "ERROR: $NAME is a $COMPONENT kernel; only a main kernel may provide the meta-package" >&2
     exit 1

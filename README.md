@@ -50,9 +50,16 @@ Each kernel's component in `kernels.conf` decides where its packages go:
 
 | Component | Kernel release | APT component | Devices get it |
 |---|---|---|---|
-| `main` | `6.12.117-citronics-lime-fp2` | `main` | yes, through the `linux-image-citronics-lime-<phone>` meta-package (`meta` flag) |
-| `rc` | `6.12.117-citronics-lime-fp2-rc` | `experimental` | only if they add the `experimental` component |
+| `main` | `6.12.120-citronics-lime-fp2-3.2.16` | `main` | yes, through the `linux-image-citronics-lime-<phone>` meta-package (`meta` flag) |
+| `rc` | `6.12.120-citronics-lime-fp2-rc-3.3-rc1.2` | `experimental` | only if they add the `experimental` component |
 | `experimental` | as built | `experimental` | only if they add the `experimental` component |
+
+The kernel release ends with the package version (`~` becomes `-`), so each
+build installs its own package, `/lib/modules` directory and device trees.
+A device that falls back to its previous kernel boots it with its own
+modules, and `apt full-upgrade` installs the kernel a new meta-package
+depends on; apt keeps the kernels of the boot sets and removes older ones on
+`apt autoremove`.
 
 Every release builds whichever kernels moved, whatever their component, and
 lists each package's APT component in its `components.tsv` asset, which
@@ -63,7 +70,8 @@ Promoting a validated rc to release (FP2 6.12):
 
 1. Validate the rc kernel on a device (install it from `experimental`).
    Installing a kernel package, the rc one included, makes it the kernel that
-   boots (`/boot/zImage`); to go back, reinstall the release package
+   boots, the one booting before staying as the `previous` label; to go back,
+   reinstall the release package
    (`apt install --reinstall linux-image-<release kernel>`).
 2. Fast-forward the release branch in the kernel fork:
    `git push origin 6.12/rc:6.12/release` (no force).
